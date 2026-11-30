@@ -93,7 +93,7 @@ git pull --ff-only
 
 ## 在其他 AI 中使用
 
-本仓库不只是 Codex skill，也可以当提示词用。`prompts/universal-prompt.md` 里有一段自包含的通用提示词：复制、粘贴到 ChatGPT、Claude、Gemini、DeepSeek、豆包等模型，末尾换成自己的题目即可，不需要安装任何东西。
+本仓库不只是 Codex skill，也可以当提示词用。[prompts/universal-prompt.md](prompts/universal-prompt.md) 里有一段自包含的通用提示词：复制、粘贴到 ChatGPT、Claude、Gemini、DeepSeek、豆包等模型，末尾换成自己的题目即可，不需要安装任何东西。
 
 它不只是一张骨架清单，而是把 skill 的约束整体搬了过去：8 条版式铁律、七步各自的写作要求、6 条质量门槛、篇幅规则，以及交稿前的 9 项自检。模型输出跑偏时，该文件末尾附有按“排版、标题、编号、公式、深度”分类的追加纠正指令。
 
@@ -116,13 +116,13 @@ zpb-problem-solving-skill/
 └── README.md
 ```
 
-- SKILL.md：技能入口、七步流程、输出骨架与编号规范、输出自查。
-- agents/openai.yaml：Codex 展示名称、默认提示及自动调用设置。
-- prompts/universal-prompt.md：给其他对话模型用的自包含提示词。
-- references/output-skeleton.md：空模板、编号对照表、排版红线与交付前自检。
-- references/depth-and-transfer.md：需要深入拓展时按需读取的教学准则。
-- references/full-length-walkthrough.md 提供长篇详解的分节范围和各部分展开要求。
-- evals/cases.md：人工或独立代理可使用的行为验收案例，不是自动评分程序。
+- [SKILL.md](SKILL.md)：技能入口、七步流程、输出骨架与编号规范、输出自查。
+- [agents/openai.yaml](agents/openai.yaml)：Codex 展示名称、默认提示及自动调用设置。
+- [prompts/universal-prompt.md](prompts/universal-prompt.md)：给其他对话模型用的自包含提示词。
+- [references/output-skeleton.md](references/output-skeleton.md)：空模板、编号对照表、排版红线与交付前自检。
+- [references/depth-and-transfer.md](references/depth-and-transfer.md)：需要深入拓展时按需读取的教学准则。
+- [references/full-length-walkthrough.md](references/full-length-walkthrough.md)：长篇详解的分节范围和各部分展开要求。
+- [evals/cases.md](evals/cases.md)：人工或独立代理可使用的行为验收案例，不是自动评分程序。
 
 历次更新见 [CHANGELOG.md](CHANGELOG.md)。
 
