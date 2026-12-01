@@ -18,12 +18,26 @@
 6. **考试策略**。分出时间分配表、卡住怎么跳和快速验算清单。
 7. **深入拓展**。给三种常见变形（变形 A/B/C）、实质不同方法的多解比较表、同类题的构造思路，以及五个有实质联系的跨领域应用（有足够可靠的联系时）。
 
-版式是硬要求：七个一级标题逐字使用、不得跳级；并列信息达到 3 项必须编号；结论、判定与最终结果单独成段；不出现“显然”“容易得到”“同理可得”。完整空模板与排版红线见 [输出骨架与编号规范](references/output-skeleton.md)。
+版式是硬要求：七个一级标题逐字使用、不得跳级；并列信息达到 3 项必须编号；结论、判定与最终结果单独成段；不出现“显然”“容易得到”“同理可得”。数学一律 LaTeX 排版：所有公式走行内或独立数学环境，正文不允许出现任何裸公式、裸符号或裸上下标。完整空模板与排版红线见 [输出骨架与编号规范](references/output-skeleton.md)，公式细则见 [LaTeX 强制排版规范](references/latex-formatting.md)。
 
 与详解范例难度相当的多问综合题，完整模式的中文正文篇幅约为 8,000–10,000 个汉字，公式另计。各段展开程度见 [完整七步讲解的篇幅与结构](references/full-length-walkthrough.md)。
 
 准确性优先：不静默修改题意，不用类比代替证明，不伪造评分规则，不为凑数量编造跨领域关系。术语首次出现时解释，正常渲染数学符号，不把数学文本放进代码块。
 
+
+## 强制排版与执行契约
+
+v1.3 起，两件事从“建议”升级为“硬约束”，每次调用都必须满足，不因篇幅、题长或平台差异放宽。
+
+1. **公式一律 LaTeX**。行内用一对美元符号，独立公式单独成行；变量、下标、上标、分数、根式、积分号、集合、区间、坐标、希腊字母全部进数学模式。禁止纯文本伪公式，禁止用 ≤ ∫ π 这类 Unicode 符号代替命令，禁止把数学放进反引号或代码块。细则与坏例见 [LaTeX 强制排版规范](references/latex-formatting.md)。
+2. **每次调用同一套契约**。先加载规则再动笔、先解对再讲清（至少两条独立路线互证）、骨架零改动、每问三块齐全、交付前机检到零违规，不得静默降级。契约原文见 [SKILL.md](SKILL.md) 的「执行契约」一节。
+3. **可机检**。[scripts/check_format.py](scripts/check_format.py) 检查七个标题、二级编号、三级编号混用、裸符号、裸上下标、反引号里的数学、美元符号配对、数学里的汉字与禁用措辞，用 0/1 退出码给结论：
+
+```sh
+python scripts/check_format.py 输出.md
+```
+
+错误数为 0 才算交付完成；有警告时人工判断。
 
 ## 提示词版本
 
@@ -109,21 +123,26 @@ zpb-problem-solving-skill/
 ├── references/
 │   ├── depth-and-transfer.md
 │   ├── full-length-walkthrough.md
+│   ├── latex-formatting.md
 │   └── output-skeleton.md
+├── scripts/
+│   └── check_format.py
 ├── evals/
 │   └── cases.md
 ├── CHANGELOG.md
 └── README.md
 ```
 
-- [SKILL.md](SKILL.md)：技能入口、七步流程、输出骨架与编号规范、输出自查。
+- [SKILL.md](SKILL.md)：技能入口、执行契约、LaTeX 强制规范、七步流程、输出骨架与编号规范、输出自查。
 - [agents/openai.yaml](agents/openai.yaml)：Codex 展示名称、默认提示及自动调用设置。
 - [prompts/universal-prompt.md](prompts/universal-prompt.md)：给其他对话模型用的自包含提示词。
 - [references/output-skeleton.md](references/output-skeleton.md)：空模板、编号对照表、排版红线与交付前自检。
+- [references/latex-formatting.md](references/latex-formatting.md)：公式排版细则、十六种禁止写法、命令约定与机检清单。
+- [scripts/check_format.py](scripts/check_format.py)：交付前格式检查器，错误数必须为 0，需要 Python 3.8 以上。
 - [references/depth-and-transfer.md](references/depth-and-transfer.md)：需要深入拓展时按需读取的教学准则。
 - [references/full-length-walkthrough.md](references/full-length-walkthrough.md)：长篇详解的分节范围和各部分展开要求。
 - [evals/cases.md](evals/cases.md)：人工或独立代理可使用的行为验收案例，不是自动评分程序。
 
 历次更新见 [CHANGELOG.md](CHANGELOG.md)。
 
-该 skill 本身不要求安装 Python、调用外部模型 API 或执行任何上传操作。具体题目如需计算或查证，使用当前环境已有的适当工具。
+该 skill 本身不要求安装 Python、调用外部模型 API 或执行任何上传操作；只有可选的格式检查器 scripts/check_format.py 需要 Python 3.8 以上。具体题目如需计算或查证，使用当前环境已有的适当工具。
